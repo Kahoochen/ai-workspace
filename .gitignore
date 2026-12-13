@@ -1,0 +1,39 @@
+# ---- 密钥与凭证（最重要，别删这几行）----
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+credentials/
+*.token
+
+# ---- 依赖 ----
+node_modules/
+vendor/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# ---- 构建产物 ----
+dist/
+build/
+out/
+*.log
+*.tmp
+
+# ---- 编辑器与系统 ----
+.vscode/*
+!.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 本地临时文件 ----
+*.bak
+*.swp
+~$*
