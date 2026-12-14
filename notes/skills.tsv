@@ -1,0 +1,166 @@
+name	cat	owners	desc
+_shared	X	Claude	
+agent-reach	A	Claude	>
+ai-video-script	A	Codex	AI视频脚本生成器。根据用户输入的主题/关键词，生成完整的视频脚本，包含分镜描述、画面提示词、配音文案。适用于短视频创作者、AI视频制作者、内容营销人员。触发词：视频脚本、分镜、A
+an-xiansheng	A	Claude	安先生短视频创作人格智能体。用户消息中出现「安先生」三字时必须立即加载本技能并优先于 duanshipin-xuanti、duanshipin-agent、wenan-agent 
+automate	A	Cursor	Use this skill to create Cursor Automations.
+babysit	A	Cursor	>-
+baoyu-article-illustrator	A	Codex	Analyzes article structure, identifies positions requiring visual aids, generates illustra
+baoyu-comic	A	Codex	Knowledge comic creator supporting multiple art styles and tones. Creates original educati
+baoyu-compress-image	A	Codex	Compresses images to WebP (default) or PNG with automatic tool selection. Use when user as
+baoyu-cover-image	A	Codex	Generates article cover images with 5 dimensions (type, palette, rendering, text, mood) co
+baoyu-diagram	A	Codex	Create professional, dark-themed SVG diagrams of any type — architecture diagrams, flowcha
+baoyu-format-markdown	A	Codex	Formats plain text or markdown files with frontmatter, titles, summaries, headings, bold, 
+baoyu-infographic	B	Codex	Generate professional infographics with 21 layout types and 22 visual styles. Analyzes con
+baoyu-translate	A	Codex	>-
+benchmark-video-script-pipeline	A	Codex	从用户提供的视频文件或公开视频链接自动完成取材、音频转写、字幕校对、原稿对齐和短视频改编。适用于“把这个对标视频改给小野”“按原稿小改”“自动扒稿并改稿”；按内容权利分为授权逐字模
+canvas	A	Cursor	>-
+chatcut-app-promo-guide	C	Claude+DSH	|
+chatcut-audio	C	Claude+DSH	|
+chatcut-audio-processing-gen	C	Claude+DSH	|
+chatcut-auto-screen-recorder	C	Claude+DSH	|
+chatcut-caption-template-impl	C	Claude+DSH	|
+chatcut-color-grading	C	Claude+DSH	|
+chatcut-create-motion-graphics	C	Claude+DSH	|
+chatcut-create-pixel-processor	C	Claude+DSH	|
+chatcut-digital-human	C	Claude+DSH	|
+chatcut-doctor	C	Claude+DSH	Diagnose the current ChatCut failure (MCP连接/更新/导出/项目打不开), continue its case, investigate w
+chatcut-image-gen	C	Claude+DSH	|
+chatcut-lipsync	C	Claude+DSH	|
+chatcut-media-offer	C	Claude+DSH	|
+chatcut-multicam-sync	C	Claude+DSH	|
+chatcut-product-help	C	Claude+DSH	|
+chatcut-replace-background	C	Claude+DSH	Replace backgrounds in fixed-camera video in ChatCut (换背景 / 多机位换背景) while keeping the real
+chatcut-short-film-guide	C	Claude+DSH	|
+chatcut-skill-creator	C	Claude+DSH	|
+chatcut-talking-head-guide	C	Claude+DSH	|
+chatcut-ugc-ad-guide	C	Claude+DSH	|
+chatcut-video-gen	C	Claude+DSH	|
+chatcut-video-translation	C	Claude+DSH	|
+chatcut-viral-video-cloner	C	Claude+DSH	|
+chatcut-visual-analysis	C	Claude+DSH	|
+chatcut-web-browser	C	Claude+DSH	|
+chatcut-widget-forms	C	Claude+DSH	|
+chinese-copy-no-ai-tone	A	DSH	写中文文案、口播稿、短视频脚本、广告语之前必读：去掉AI腔，写成真人说话的断句、语气和细节。
+content-engine	A	Codex	为 X、LinkedIn、TikTok、YouTube、时事通讯（Newsletters）以及跨平台重用活动创建平台原生（platform-native）的内容系统。当用户需要社交
+content-recycler	A	Codex	Transform and repurpose content across multiple platforms including Twitter, LinkedIn, Fac
+content-risk-detector	B	Codex	'检测短视频逐字稿是否违反抖音、小红书、视频号的社区规范,识别违规风险点,提供分级风险报告和具体修改建议。触发词: "内容合规检测"、"逐字稿检测"、"风险检测"、"短视频合规"、
+copywriting	A	Codex	When the user wants to write, rewrite, or improve marketing copy for any page — including 
+cover-and-copy	B	Codex	根据中文文案、视频脚本、大纲或文档内容生成高点击短视频封面和小红书配套文案，支持固定人脸身份参考、可配置封面风格文档、竖版 3:4 与横版 16:9/4:3 延展。适用于小红书、抖
+create-hook	A	Cursor	>-
+create-rule	A	Cursor	>-
+create-skill	A	Cursor	>-
+create-subagent	B	Cursor	>-
+creator-asset-rights-check	A	Codex	Audit images, music, footage, fonts, templates, and AI-generated media before publishing. 
+creator-comment-ops	A	Codex	Turn creator comments into reply drafts, audience language, recurring questions, objection
+creator-content-calendar	A	Codex	Build an executable creator publishing calendar from account positioning, audience needs, 
+creator-media-operating-system	A	Codex	统筹自媒体账号从业务诊断、平台调研、定位、栏目、选题、脚本、拍摄、字幕配音、剪辑、风控、发布到数据复盘的完整工作流，并把安先生课程智能体作为策略中枢。用户要求完整账号策划、自媒体智
+creator-research-toolbox	A	Codex	Route creator research, platform search, public-content collection, video parsing, and com
+creator-review-memory	A	Codex	Review published creator content using performance data, script structure, audience feedba
+creator-style-distiller	A	Codex	Distill reusable communication traits from a creator's sample corpus and apply them to ori
+dbs	A	Claude	dontbesilent 商业工具箱的技能调度台，根据当前问题和反馈选择下一步，在对话中直接执行、澄清、组合或对照尝试 Skill。用户不知道从哪里开始、需要调整处理方法、第一次使
+dbs-action	A	Claude	用阿德勒心理学框架诊断执行阻滞。用户知道该做什么却迟迟不做、反复拖延或行动中断时使用。
+dbs-ai-check	A	Claude	扫描文案中的 AI 写作特征并输出检测报告，默认只诊断不改写；用户看完报告说「我想改」后，逐条追问写法背后的意图并给出修改方向。用户要求检查 AI 味、AI 痕迹或机器化表达时使用
+dbs-benchmark	A	Claude	用五重过滤法寻找值得模仿的对标，并排除主体差异造成的噪音。用户要求找对标、选择模仿对象或分析竞争参照时使用。
+dbs-chatroom	A	Claude	根据话题推荐或接受用户指定的专家，模拟多角色对话并总结分歧。用户要求专家讨论、定向聊天室或继续当前讨论时使用。
+dbs-chatroom-austrian	A	Claude	由哈耶克、米塞斯与 Claude 从奥派经济学视角展开多角色讨论。用户要求进入奥派聊天室或用奥派分析问题时使用。
+dbs-content	A	Claude	围绕已经确定的选题诊断内容怎么组织、论证和表达，形成创作方案。用户要把选题做成内容时使用；不负责已有稿件的逐句删改和标题开头成稿。
+dbs-content-risk-check	A	Claude	面向创作者的内容发布风险检查。逐句检查自媒体、社交媒体和内容平台的标题、正文、图片文字、字幕、口播、评论、账号资料及视频画面，分别判断平台机器可能识别什么、内容本身存在什么实质问题
+dbs-content-system	A	Claude	把本地文稿、推文、选题、案例和课程稿整理成可持续生长、可重组复用的内容工程。用户要求结构化内容资产、整理旧素材或建立主题地图时使用。
+dbs-content-value	A	Claude	|
+dbs-decision	A	Claude	把需要长期跟踪的业务、关系、健康、职业、学习或投资问题建成本地决策知识工程。用户要求决策立案、结果回填、状态画像或长期复盘时使用。
+dbs-deconstruct	A	Claude	用维特根斯坦与奥派经济学方法拆解模糊的商业概念。用户要求解释一个词、澄清概念边界或识别概念混用时使用。
+dbs-diagnosis	A	Claude	自动识别用户是在解决具体商业问题，还是希望全面检查商业模式，并进入对应诊断流程。用户希望拆解业务、检查商业模式或消解具体商业困境时使用。
+dbs-goal	A	Claude	提取已有约束，只追问影响执行或验收的信息，把模糊愿望整理成可行动、可检查的交付目标。用户要明确做成什么、边界和验收标准时使用；不替代概念拆解或研究问题改写。
+dbs-good-question	A	Claude	把模糊提问改写成 Agent 可推理、可批评、可验证的问题说明书，并判断自动化可解程度。用户要改进问题表述、研究问题或评估 Agent 可解性时使用；任务交付目标已明确时不重复澄清
+dbs-human-dispatch	A	Claude	当用户希望将任务交给员工或协作者并跟进结果时，结合本地人员资料选择负责人，写清要求、协商工期、提供帮助并验收汇报；有飞书 CLI 时派单、读取回填和回复，缺少工具或权限时交付可转发
+dbs-install-skill	A	Claude	将单个 Skill 或 Skill 集合安装到通用 Agents、Claude Code、Codex、WorkBuddy、Grok、Hermes Agent、Kiro、Qwen C
+dbs-jtbd	A	Claude	用 Jobs to Be Done 识别具体情境中用户想推进的进展、切换方案的力量和选择标准，解释产品、服务或内容为何被选择。用户要求分析顾客任务、购买动机、替代方案或明确用 JT
+dbskill	X	Claude	
+dbs-knowledge	A	Claude	把本地文件夹建成 Agent 可稳定查找、收录和维护的知识库，并支持导航、版本判断、健康检查及 SOT 分层治理。用户要求搭建、查询、更新、整理或瘦身知识库时使用。
+dbs-learning	A	Claude	把课题拆成连续学习文章，并根据用户反馈调整后续深度、角度和节奏。用户要求系统学习一个主题、继续下一篇或按反馈调整课程时使用。
+dbs-plain-writing	A	Claude	按事实与功能顺序直接撰写、改写或检查产品、工具、功能、项目和更新说明，内置 ASD-STE100 清晰表达原则，核对主体、动作、指代、术语、条件与承诺强度，保留原意和用户锁定的文字
+dbs-report	A	Claude	把多次 dbs-save 存档合并成可交付的 Markdown 报告。用户要求汇总诊断、整理报告或生成可分享材料时使用。
+dbs-resonate	A	Claude	诊断已经写成的稿件哪里没有打中目标受众，结合原句解释共鸣断点并提出具体删改建议。适用于稿件修订；不负责整体流量与商业价值评估，也不以解释已发布内容的传播机制为主要交付。
+dbs-restore	A	Claude	恢复由 dbs-save 保存的最近诊断状态。用户要求接着上次、查看此前结论或继续未完成诊断时使用。
+dbs-save	A	Claude	把当前诊断的关键状态保存到本地，并查看或设置存档位置。用户要求保存结论、跨会话续接或修改存档位置时使用。
+dbs-script-flow	A	Claude	检查短视频逐字稿的段落衔接、信息密度和口播流畅度，定位观众可能划走的位置。用户要求检查逻辑延续、文稿顺畅度或流失风险时使用。
+dbs-skill-maker	A	Claude	制作新 Skill，或改进已有 Skill。先按改动规模给出方案并等待确认，再生成或修改文件，并用真实任务对比改动前后的表现。用户要求做 Skill、把反复出现的问题沉淀成 Ski
+dbs-spread	A	Claude	解释一段已有内容为什么引发共鸣、情绪或分享，识别传播机制、有效立场和受众动机，并提炼讨论方向。适用于传播机制解读；不负责整篇逐句改稿或整体流量和商业价值评估。
+dbs-standard-answer	A	Claude	围绕复杂问题先挖掘相关行业、学科、作者与可信理论，再比较结构同构的历史成功、失败和反例，提炼带条件的标准答案。用户需要同时获得理论解释与历史比较，或明确询问历史上如何解决、有没有经
+dbs-theory-grounding	A	Claude	|
+dbs-title-cover-intro	A	Claude	为短视频、图文和文章生成或修改文字标题、封面文字和视频开头。先按稿件与拍摄状态把素材扩展成面向不同人群的选题供用户挑选，并询问能让观众相信作者的经历或数字，再一屏交付小红书、B 站
+dbs-update	A	Claude	更新官方 dbskill，并保留其他 Skill 与用户存档。用户要求更新、升级、检查 dbskill 版本，或在更新提醒后回复 1 时使用。
+dbs-video-extract	B	Claude	从抖音、小红书、微信视频号等平台链接或分享文案查询作品／账号数据并提取语音文字稿，按作者和标题归档为 Markdown。用户要求解析平台视频或取得数据、文字稿时使用；需配置 Tik
+dbs-video-navigation	A	Claude	根据本地视频或带时间戳字幕划分章节、话题或步骤，生成可导入剪辑软件的导航条 MP4、动态分段进度和时间表。用户要求视频章节导航、顶部进度条或当前位置提示时使用；不负责平台链接数据提
+dbs-wechat-html	A	Claude	把 Markdown 转成可粘贴到微信公众号后台的 HTML，并提供 15 种内置风格。用户要求生成公众号 HTML、制作微信版本或排版公众号文章时使用。
+dingzhihao-growth-coach	A	Codex	Persistent strategy and coaching system grounded in Mr. An's short-video curriculum. Use f
+dsh-plugins-off-c-drive	A	DSH	把 DSH 插件包、profile 依赖与 pnpm store 从 C 盘迁到其它盘（Windows junction 方案），含 upsert/remove 的顺序与 ERR_
+duanshipin-agent	A	Claude	短视频全链路智能体总控。选题痛点、本地素材分析、剪辑脚本、IP策划。
+duanshipin-ip	A	Claude	短视频账号 IP 与人设策划大师。当用户需要从 0 到 1 设计账号定位,或者把一个出镜人(创始人/达人/素人)塑造成有辨识度、有影响力的 IP 人设时使用。会输出人设、内容矩阵、
+duanshipin-jianji	A	Claude	短视频剪辑分镜脚本生成大师。当用户已经有素材分析结果、或有明确的选题/口播稿,需要把它们落地成"精确到秒、可直接照着剪"的分镜脚本(含画面、字幕、音乐、节奏点、特效)时使用。
+duanshipin-sucai	A	Claude	短视频素材逐帧分析。本地视频抽帧找爆点、废镜头、剪辑建议。
+duanshipin-xuanti	A	Claude	短视频选题与人群痛点挖掘大师。当用户提供一个行业、产品或服务,需要挖掘目标购买人群、痛点、共鸣点、情绪钩子,或需要短视频选题创意、爆款标题、开头3秒钩子时使用。
+evidence-first-content-strategy	A	Codex	Research-first workflow for account operations, content strategy, market trends, product-c
+evidence-learning-loop	A	Codex	从用户纠错、任务失败、工具异常、数据复盘和已验证的更优方法中积累经验，并把重复出现且有证据支持的经验晋升为可复用规则或Skill。用户要求自我升级、总结经验、记住纠正、避免再次犯错
+fact-check-papers	B	Codex	Verify a specific claim by searching for evidence across web and academic sources. Use whe
+ffmpeg	A	Codex	Provides FFmpeg commands and filter recipes for video automation pipelines - format conver
+goal	A	Cursor	Set a goal that Cursor will pursue to completion.
+hatch-pet	A	Codex	Create, repair, validate, visually QA, and package Codex-compatible v2 animated pets from 
+high-retention-video-hook	A	Codex	Design high-retention Chinese video openings from a title, topic, product, or outline. Use
+huashu-article-edit	A	Codex	标准化文章编辑流程，确保修改范围明确、进度可追踪、变更有记录。当用户说"编辑文章"、"修改文章"、"调整内容"、"改一下这篇"时使用此技能。
+huashu-douyin-script	B	Codex	|
+huashu-proofreading	A	Codex	三遍审校降低AI检测率，让文章更有人味。当用户提到"AI味太重"、"像AI写的"、"降低AI检测率"、"审校"、"自然一些"时使用。
+huashu-script-polish	A	Codex	视频脚本口语化审校，去书面腔让脚本适合说出来。当用户提到"口语化"、"太书面了"、"像说话一样"、"脚本审校"时使用。
+huashu-speech-coach	A	Codex	|
+huashu-topic-gen	A	Codex	快速生成3-4个选题方向，含标题、大纲和优劣分析。当用户提到"选题"、"写什么"、"文章方向"、"题目建议"时使用。
+huashu-video-check	A	Codex	基于MrBeast策略检查视频标题、封面和开头钩子。当用户提到"视频标题"、"封面图"、"点击率"、"CTR"、"观看时长"时使用。
+huashu-video-outline	A	Codex	快速生成2-3个视频大纲方案，含标题、封面建议和结构设计。当用户提到"视频大纲"、"视频结构"、"脚本大纲"、"视频选题"时使用。
+humanizer	A	Claude	|
+humanizer-zh	B	Codex	|
+imagegen	B	Codex	Generate or edit raster images when the task benefits from AI-created bitmap visuals such 
+industry-consumer-radar	A	DSH	>-
+jade-creator-gated-workflow	A	Codex	以抖音、快手、小红书实时调研为证据，分阶段推进翡翠及相关消费兴趣赛道的账号策划、选题、脚本、素材、审核与复盘；用户要求做翡翠自媒体、系列内容、选题库或完整创作流程时使用。
+loop	A	Cursor	>-
+migrate-to-builds	A	Cursor	>-
+migrate-to-skills	A	Cursor	>-
+monid	B	DSH	>-
+new-repo	A	Cursor	>-
+nuwa-skill	A	Claude	|
+oh-my-cover-design	A	DSH	公众号/小红书封面设计。10种构图风格可选，真人出镜，生成可直接用于图片生成模型的提示词。支持多参考图：图1固定为人脸，图2起为UI截图、产品图等素材。关键词：封面设计、提示词生成
+openai-docs	B	Codex	Use for Codex models/pricing, scheduled tasks, skills, settings, setup, troubleshooting, c
+origin	A	Cursor	>-
+plugin-creator	A	Codex	Create and scaffold plugin directories for Codex with a required `.codex-plugin/plugin.jso
+poster-style-transfer	A	DSH	Analyze an uploaded or local reference poster, extract its reusable design system, and tra
+pptx	A	Claude	Use this skill any time a .pptx or .potx file is involved in any way — as input, output, o
+rename-chat	A	Cursor	>-
+review	A	Cursor	Review code changes with the Bugbot or Security Review subagent.
+review-agent	A	Codex	Perform a read-only, defect-first review of a specified code change and return every actio
+review-bugbot	A	Cursor	Review code changes with Bugbot subagent.
+review-security	A	Cursor	Review code changes with Security Review subagent.
+runtime-skill-guard	A	Codex	在运行高权限、第三方或新安装Skill前后，对比声明目的、必要权限、实际工具调用、文件范围、网络访问和外部写入，发现越权或行为漂移时立即暂停。用户要求运行安全检查、监控Skill、
+safe-skill-discovery	A	Codex	为具体任务发现、比较和筛选候选Codex Skill、GitHub工具或本地能力，优先复用已安装功能，并在任何第三方安装前强制调用skill-vetter。用户要求找Skill、补
+sdk	B	Cursor	>-
+sepia	A	Codex	Make AI-generated writing read as human-written, in fiction and in professional prose. Rep
+share	A	Cursor	>-
+shell	A	Cursor	>-
+shuorenhua	A	Claude	按用户要求审稿或去 AI 味，支持中英文；保留事实、术语与责任主体，支持只标问题。
+skill-creator	A	Codex	Guide for creating effective skills. This skill should be used when users want to create a
+skill-installer	A	Codex	Install Codex skills into $CODEX_HOME/skills from a curated list or a GitHub repo path. Us
+skill-vetter	A	Codex	Security-first vetting for OpenClaw skills. Use before installing any skill from ClawHub, 
+split-to-prs	A	Cursor	>-
+statusline	A	Cursor	>-
+subscribe	A	Cursor	>-
+taste-skill	A	Claude	>-
+update-cli-config	A	Cursor	>-
+update-cursor-settings	A	Cursor	>-
+verify-claims	A	Codex	Verify claims and information using professional fact-checking services. Use this skill wh
+video-distill-sop	A	Codex	爆款视频蒸馏 SOP 工作流。Use when the user asks to 蒸馏视频、拆视频、拆解视频、分析对标视频、分析爆款视频、学习某个创作者的视频流程、提炼视频 SOP
+video-topic-angle	A	Claude	角度锤炼。用户有选题原石（链接/截图/描述）但不知如何切入时使用。输出角度卡片（四维评分+立场+钩子），不写完整脚本。适合AI+一人公司、外网/GitHub/行业动态类短视频选题。
+wenan-agent	A	Claude	文案写作智能体总控。写公众号/小红书/抖音文案、自媒体文章、营销文案；素材采集、定角度、写稿、多平台改写。Content Flow 流水线。
+wenan-caiji	A	Claude	文案素材采集。写稿前联网搜事实、数据、案例、竞品、用户问题。
+wenan-gaixie	A	Claude	多平台文案适配。母稿改公众号、小红书、抖音口播、朋友圈。
+wenan-panduan	A	Claude	文案判断与角度。确定读者、核心论点、独特角度、文章大纲。
+wenan-self-check	A	Codex	审核和改进中文短视频文案、口播稿、标题与开头。围绕题材新鲜度、观众所得、表达关系、目标群体同盟感、开篇共鸣和结尾余味进行证据化自检；结合薛辉方法、安先生课程原则、目标账号数据及对应
+wenan-xiezuo	A	Claude	文案写稿。基于大纲写母稿，具体场景、拒绝空话。
+xuehui-shortvideo-full	A	Codex	基于用户提供的薛辉短视频方法论交付材料补全的执行型 Skill。用于短视频账号定位、选题、脚本、拍摄、口播、剪辑、发布、数据复盘、投放、变现与珠宝等实体行业适配；当用户要求抖音/I
