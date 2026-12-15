@@ -60,3 +60,16 @@
 | `skills/` | 可复用的工作流程与检查清单，一个技能一个子目录 |
 | `prompts/` | 常用提示词模板 |
 | `notes/` | 踩坑记录、技术选型决策日志 |
+
+---
+
+## 浏览器（强规则，所有模型共用）
+
+**做网页采集 / 监控 / 登录截图，统一用「共享 Chrome」，不许各自新开浏览器或 profile。**
+
+- CDP：`http://127.0.0.1:9333`，用户目录：`%LOCALAPPDATA%\dsh-radar-profile`
+- 没启动 → 在 `E:\文档\deepseek-harness\default-workspace\radar` 跑 `cmd /c chrome.cmd`
+- 取数用 radar 的 `browse.mjs` / `probe/*.mjs`，别自己写连接
+- **禁止**：Playwright/Puppeteer 默认启动、另起 `--user-data-dir`、headless、用个人 Chrome/Edge
+- 登录只在这个 profile 里做一次，所有模型共用
+- 完整规则与已知限制：`workflows/浏览器.md`
