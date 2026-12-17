@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小野 · 内容工作台</title>
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--line:#262b36;--text:#e8eaf0;--muted:#98a2b3;--accent:#7c5cff;}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Segoe UI",system-ui,"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column}
+header{padding:12px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px}
+header h1{font-size:16px;margin:0}
+header .sub{color:var(--muted);font-size:12px}
+nav{display:flex;gap:4px;padding:8px 16px;border-bottom:1px solid var(--line);align-items:center}
+nav button{background:none;border:1px solid transparent;color:var(--muted);padding:6px 14px;border-radius:8px;cursor:pointer;font-size:13px}
+nav button.active{color:#fff;background:var(--panel);border-color:var(--line)}
+nav .spacer{flex:1}
+nav .small{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:5px 10px;cursor:pointer;font-size:12px}
+main{flex:1;min-height:0;overflow:hidden}
+.tab{display:none;height:100%}
+.tab.active{display:flex}
+/* chat */
+#chat{flex-direction:column}
+#messages{flex:1;overflow:auto;padding:16px 20px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:82%;padding:10px 14px;border-radius:12px;white-space:pre-wrap;font-size:14px;line-height:1.65;word-break:break-word}
+.msg.user{align-self:flex-end;background:#2a2440}
+.msg.assistant{align-self:flex-start;background:var(--panel);border:1px solid var(--line)}
+.msg.sys{align-self:center;color:var(--muted);background:none;font-size:12px;padding:2px}
+#composer{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+#composer textarea{flex:1;min-height:54px;max-height:200px;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px;font-size:14px;resize:vertical;font-family:inherit}
+#composer button{background:var(--accent);border:0;color:#fff;padding:0 20px;border-radius:10px;cursor:pointer;font-size:14px}
+#composer button:disabled{opacity:.5;cursor:default}
+/* files */
+#files{width:100%}
+#filelist{width:250px;border-right:1px solid var(--line);overflow:auto;padding:8px;flex-shrink:0}
+#filelist div{padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13px}
+#filelist div:hover{background:var(--panel)}
+#filelist div.active{background:#2a2440}
+#fileview{flex:1;overflow:auto;padding:16px 20px;white-space:pre-wrap;font-size:13px;line-height:1.75}
+/* flow */
+#flow{flex-wrap:wrap;gap:12px;padding:20px;overflow:auto;align-content:flex-start}
+.step{width:300px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.step h3{margin:0 0 8px;font-size:14px}
+.step p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+.step .fl{margin-top:8px;font-size:12px;color:#a898ff}
+.step .fl span{cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tiểu Dạ · 内容工作台</h1>
+  <span class="sub" id="sub"></span>
+</header>
+<nav>
+  <button data-tab="tab-chat" class="active">对话</button>
+  <button data-tab="tab-files">文件</button>
+  <button data-tab="tab-flow">流程</button>
+  <span class="spacer"></span>
+  <button class="small" id="reset">新对话</button>
+</nav>
+<main>
+  <section class="tab active" id="tab-chat">
+    <div id="chat" class="tab" style="display:flex;height:100%;flex-direction:column">
+      <div id="messages"></div>
+      <div id="composer">
+        <textarea id="input" placeholder="对反重力说…（Ctrl+Enter 发送）"></textarea>
+        <button id="send">发送</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-files">
+    <div id="filelist"></div>
+    <div id="fileview">← 点左边选一个文件</div>
+  </section>
+
+  <section class="tab" id="tab-flow">
+    <div id="flow"></div>
+  </section>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+let files = [];
+
+document.querySelectorAll('nav button[data-tab]').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('nav button[data-tab]').forEach(x => x.classList.toggle('active', x === b));
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.id === b.dataset.tab));
+  };
+});
+
+async function loadFiles() {
+  const r = await fetch('/api/files'); files = await r.json();
+  const el = $('#filelist'); el.innerHTML = '';
+  files.forEach(f => {
+    const d = document.createElement('div');
+    d.textContent = f.name;
+    d.title = f.mtime + ' · ' + f.size + ' B';
+    d.onclick = async () => {
+      document.querySelectorAll('#filelist div').forEach(x => x.classList.remove('active'));
+      d.classList.add('active');
+      const rr = await fetch('/api/file?name=' + encodeURIComponent(f.name));
+      const j = await rr.json();
+      $('#fileview').textContent = j.content || j.error || '';
+    };
+    el.appendChild(d);
+  });
+}
+
+function renderChat(data) {
+  const box = $('#messages'); box.innerHTML = '';
+  (data.messages || []).forEach(m => {
+    const d = document.createElement('div');
+    d.className = 'msg ' + (m.role === 'user' ? 'user' : 'assistant');
+    d.textContent = m.content;
+    box.appendChild(d);
+  });
+  if (!data.messages || !data.messages.length) {
+    const d = document.createElement('div'); d.className = 'msg sys';
+    d.textContent = '还没有对话。直接输入，等反重力回复（跑 agy，可能要一两分钟）。';
+    box.appendChild(d);
+  }
+  box.scrollTop = box.scrollHeight;
+}
+
+async function loadChat() { renderChat(await (await fetch('/api/chat')).json()); }
+
+async function send() {
+  const inp = $('#input'); const msg = inp.value.trim(); if (!msg) return;
+  const btn = $('#send'); btn.disabled = true;
+  const box = $('#messages');
+  const u = document.createElement('div'); u.className = 'msg user'; u.textContent = msg; box.appendChild(u);
+  const wait = document.createElement('div'); wait.className = 'msg assistant'; wait.textContent = '… 思考中（agy 在跑，可能要一两分钟）'; box.appendChild(wait);
+  box.scrollTop = box.scrollHeight;
+  inp.value = '';
+  try {
+    const r = await fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({message: msg})});
+    const j = await r.json();
+    if (j.ok) wait.textContent = j.reply;
+    else wait.textContent = '出错了：' + (j.error || '未知');
+  } catch (e) { wait.textContent = '请求失败：' + e.message; }
+  box.scrollTop = box.scrollHeight;
+  btn.disabled = false;
+}
+
+$('#send').onclick = send;
+$('#input').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send(); } });
+$('#reset').onclick = async () => { await fetch('/api/chat/reset', {method:'POST', headers:{'Content-Type':'application/json'}, body:'{}'}); loadChat(); };
+
+const STEPS = [
+  ['0 · 母题', '底层问题 + 证据（DSH 负责）', ['母题库.md', '专业线母题.md']],
+  ['1 · 选题', '一句能引发好奇的话 / 一个观点（反重力）', ['选题库.md', 'prompt-反重力-选题文案.md']],
+  ['2 · 文案', '口播稿：现象开场 → 人性/社会/心理 → 硬知识 → 落翡翠', ['文案-01-钻石-v3.md']],
+  ['3 · 审校', 'DSH 审校 / 用户拍板', ['文案-01-钻石-v3.md']],
+  ['4 · 配音', 'MiniMax · 音色 TieuDaVN01（小野）', []],
+  ['5 · 包装', '代码（Remotion / HyperFrames）+ 发布', []]
+];
+const flow = $('#flow');
+STEPS.forEach(([title, desc, fs]) => {
+  const d = document.createElement('div'); d.className = 'step';
+  const h = document.createElement('h3'); h.textContent = title; d.appendChild(h);
+  const p = document.createElement('p'); p.textContent = desc; d.appendChild(p);
+  if (fs.length) {
+    const fl = document.createElement('div'); fl.className = 'fl';
+    fs.forEach(f => { const s = document.createElement('span'); s.textContent = f + '　'; s.onclick = () => { document.querySelector('nav button[data-tab="tab-files"]').click(); setTimeout(() => { const el = [...document.querySelectorAll('#filelist div')].find(x => x.textContent === f); if (el) el.click(); }, 50); }; fl.appendChild(s); });
+    d.appendChild(fl);
+  }
+  flow.appendChild(d);
+});
+
+(async function init() {
+  try { const st = await (await fetch('/api/files')).json(); $('#sub').textContent = '项目：越南珠宝号 · 模型：gemini-4-neon-high · ' + st.length + ' 个文件'; } catch(e) {}
+  loadFiles(); loadChat();
+})();
+</script>
+</body>
+</html>
