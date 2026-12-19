@@ -37,4 +37,7 @@ AI 一次性读太多内容会稀释重点。技能写成独立目录后，只�
 
 | 技能 | 用途 |
 |---|---|
-| （还没有，按需新增） | |
+| `motion-showreel/` | 用代码做动效视频：43 种风格、MP4 + 源码，最长 20 分钟 |
+| `motion-showreel-gallery/` | 43 种风格图鉴：24 张官方预览（6 动图 + 18 静帧）+ 5 支成品 + 43 份规则 |
+| `motion-skills-index/` | 动效 Skill 总清单与 24 种有预览风格总览图 |
+| `motion-skills-library/` | 上述动效资料的 Agent 读取入口 |

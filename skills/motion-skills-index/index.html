@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手上的动效设计 Skill · 图鉴</title>
+<style>
+  :root{--bg:#101110;--panel:#181a18;--line:#2b2e2b;--text:#f2f1ea;--muted:#9b9e95;--accent:#87ea5c;--accent-ink:#12240a;--warm:#ffb454}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.55}
+  a{color:var(--accent)}
+  header{padding:46px 40px 22px;max-width:1500px;margin:0 auto}
+  .kicker{font:600 12px/1 ui-monospace,Consolas,monospace;letter-spacing:.18em;color:var(--accent);text-transform:uppercase}
+  h1{font-size:clamp(30px,4vw,52px);line-height:1.05;margin:14px 0 12px;letter-spacing:-.02em}
+  header p.lead{color:var(--muted);max-width:960px;margin:0 0 8px}
+  .stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+  .stats b{display:block;font-size:30px;color:var(--accent);font-weight:700}
+  .stats span{color:var(--muted);font-size:13px}
+  .wrap{max-width:1500px;margin:0 auto;padding:0 40px}
+  .sechead{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px;margin:38px 0 16px}
+  .sechead h2{font-size:23px;margin:0}
+  .sechead small{color:var(--muted);font-size:13px}
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+  .skill{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .skill .media img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+  .nopre{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;text-align:center;background:radial-gradient(circle at 30% 20%,#242a24,#0c0d0c 70%);border-bottom:1px solid var(--line)}
+  .nopre span{font:600 18px/1.3 ui-monospace,Consolas,monospace;color:#c9d1c4;word-break:break-all}
+  .nopre small{color:var(--muted);font-size:12px}
+  .skill .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
+  .skill .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .skill h3{margin:0;font-size:15px}
+  .skill h3 code{font-size:14px}
+  .ver{font-size:11px;color:var(--accent);border:1px solid #33502a;background:#182414;border-radius:999px;padding:2px 8px}
+  .tagline{margin:0;color:var(--accent);font-size:13px}
+  .what{margin:0;color:#cfd2c8;font-size:13.5px}
+  .skill ul{margin:2px 0 0;padding-left:18px;color:var(--muted);font-size:13px}
+  .skill li{margin:2px 0}
+  .prevstate{margin:4px 0 0;font-size:12px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+  .prevstate.has{color:var(--accent)}
+  .mini-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+  .mini{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .mini h3{margin:0 0 4px;font-size:13px}
+  .mini p{margin:0;color:var(--muted);font-size:12.5px}
+  .works{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  .work{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .work img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+  .work .body{padding:13px 15px 16px}
+  .work h3{margin:0 0 2px;font-size:16px}
+  .work .meta{color:var(--accent);font-size:12px;margin-bottom:7px}
+  .work p{color:var(--muted);font-size:13px;margin:0}
+  .gridwrap{position:relative;margin-top:26px}
+  .group{margin-top:28px}
+  .grouphead{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:14px}
+  .grouphead h2{font-size:19px;margin:0}
+  .grouphead span{color:var(--muted);font-size:12.5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .card .media{background:#070807}
+  .card .media img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+  .card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .card h3{display:flex;align-items:center;gap:8px;margin:0;font-size:15px;flex-wrap:wrap}
+  .card h3 code{font-size:14px}
+  .badge{font-size:10.5px;font-weight:700;color:var(--accent-ink);background:var(--accent);padding:2px 7px;border-radius:999px}
+  .card .desc{margin:0;font-size:12.5px;color:#cfd2c8}
+  .card dl{margin:0;display:grid;gap:3px;font-size:11.5px}
+  .card dl div{display:flex;gap:6px}
+  .card dt{color:var(--muted);flex:0 0 30px}
+  .card dd{margin:0;color:#cfd2c8}
+  .card .rule{margin-top:auto;font-size:11.5px;text-decoration:none;color:var(--accent)}
+  .no{padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-top:16px}
+  .no h3{margin:0 0 10px;font-size:15px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip code{font-size:12px;color:#c9d1c4;background:#0e100e;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  td,th{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  td code{font-size:12px;color:#c9d1c4}
+  td:last-child{color:var(--muted)}
+  .note{color:var(--muted);font-size:12.5px;margin:10px 0 0}
+  .cta{display:inline-block;margin-top:14px;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;padding:9px 16px;border-radius:8px;font-size:13.5px}
+  footer{margin-top:46px;border-top:1px solid var(--line);padding:22px 40px 40px;color:var(--muted);font-size:12px}
+  footer code{color:#c9d1c4}
+  footer p{margin:4px 0}
+  @media(max-width:720px){header,.wrap,footer{padding-left:18px;padding-right:18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">motion · skill index · 2026-12-19</div>
+  <h1>手上的动效设计 Skill</h1>
+  <p class="lead">截至今天，本机 DSH 装好了 8 个和动效设计直接相关或常一起用的 Skill。<b>真正带预览图库的只有 <code>motion-showreel</code> 一个</b>：43 种风格里 24 种有官方预览（6 段循环动图 + 18 张关键帧），另有 5 支完整成品样片。ChatCut 系的动效 Skill 是现做现看，本地没有存预览图。</p>
+  <div class="stats">
+    <div><b>4</b><span>直接做动效</span></div>
+    <div><b>4</b><span>工作流里带动效</span></div>
+    <div><b>43</b><span>motion-showreel 风格</span></div>
+    <div><b>24</b><span>张官方风格预览</span></div>
+    <div><b>5</b><span>支成品样片</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section>
+    <div class="sechead"><h2>A · 直接用来做动效</h2><small>生成画面 / 做动画本身</small></div>
+    <div class="skills">
+      <article class="skill"><div class="media"><img src="../motion-showreel-gallery/preview/promo.webp" alt="motion-showreel 宣传片预览" loading="lazy"></div><div class="body"><div class="top"><h3><code>motion-showreel</code></h3><span class="ver">v0.2.2 · 已装</span></div><p class="tagline">代码渲染动效视频</p><p class="what">把想法做成以图形、文字、界面动画为主的视频：页面提供确定性 render(t)，逐帧截图后用 ffmpeg 合成 MP4，交付成片和可编辑源码。</p><ul><li>动效作品集 / 产品片 / UI 动效</li><li>动态排版 / Logo 片头 / 生成艺术</li><li>讲解视频，最长 20 分钟</li><li>BGM、音效、口播独立选择</li></ul><p class="prevstate has">有预览图库：43 种风格 · 24 张官方预览（6 动图 + 18 静帧）+ 5 支成品</p></div></article>
+<article class="skill plain"><div class="media nopre"><span>ChatCut 内的 MG 动画</span><small>暂无本地预览图</small></div><div class="body"><div class="top"><h3><code>chatcut-create-motion-graphics</code></h3><span class="ver">ChatCut · 已装</span></div><p class="tagline">ChatCut 内的 MG 动画</p><p class="what">在 ChatCut 项目里创建或修改 Motion Graphics：动画、字卡、叠加层、整屏 MG，也能把 Remotion / HyperFrames / Manim 做好的动画导入，或把 MG 烘成视频。</p><ul><li>标题、字卡、数据板、叠层</li><li>探索风格与参考实例</li><li>TTS / 配音驱动 MG</li><li>MG → MP4</li></ul><p class="prevstate">本地无预览图（在 ChatCut 里现做现看）</p></div></article>
+<article class="skill plain"><div class="media nopre"><span>动态字幕 / 动力学排版</span><small>暂无本地预览图</small></div><div class="body"><div class="top"><h3><code>chatcut-caption-template-impl</code></h3><span class="ver">ChatCut · 已装</span></div><p class="tagline">动态字幕 / 动力学排版</p><p class="what">把自定义动态字幕和 kinetic typography 做成可复用的 caption source，绑在真实口播上，随语音逐词出字、高亮。</p><ul><li>口播动态字幕 / 花字</li><li>逐词高亮、关键词强调</li><li>复刻某条片子的字幕样式</li><li>独立动画仍用 create-motion-graphics</li></ul><p class="prevstate">本地无预览图</p></div></article>
+<article class="skill plain"><div class="media nopre"><span>特效 / 转场 / 蒙版</span><small>暂无本地预览图</small></div><div class="body"><div class="top"><h3><code>chatcut-create-pixel-processor</code></h3><span class="ver">ChatCut · 已装</span></div><p class="tagline">特效 / 转场 / 蒙版</p><p class="what">给已有画面加像素级处理：内置特效和转场，或写自定义 pixel code；也能做蒙版、抠像、去背景、物体替换。</p><ul><li>片头转场、故障、光效</li><li>抠像 / 去背景 / 换背景</li><li>遮罩、跟踪、物体移除</li><li>调色请用 color-grading</li></ul><p class="prevstate">本地无预览图</p></div></article>
+    </div>
+  </section>
+
+  <section>
+    <div class="sechead"><h2>B · 工作流里会用到动效</h2><small>先定内容与剪辑，动效是其中一环</small></div>
+    <div class="mini-wrap">
+      <article class="mini"><h3><code>chatcut-app-promo-guide</code></h3><p>软件 / App / 网站 / SaaS 宣传片：MG 或 AI 视频，带脚本、分镜和包装。</p></article>
+<article class="mini"><h3><code>chatcut-talking-head-guide</code></h3><p>口播 / 访谈剪辑与包装：去口癖、剪停顿、高光切片，加 MG、B-roll、字幕。</p></article>
+<article class="mini"><h3><code>chatcut-viral-video-cloner</code></h3><p>视频复刻 / 做同款：保留原片动作与镜头，换人、换商品、换背景。</p></article>
+<article class="mini"><h3><code>chatcut-visual-analysis</code></h3><p>视频拆解：逐帧看画面、找视觉变化、验证剪辑效果。</p></article>
+    </div>
+  </section>
+
+  <section>
+    <div class="sechead"><h2>C · motion-showreel 预览图效果</h2><small>官方样片 · 完整图鉴 <a href="../motion-showreel-gallery/index.html">打开 43 种风格图鉴 ↗</a></small></div>
+    <div class="works">
+      <article class="work"><img src="../motion-showreel-gallery/preview/promo.webp" alt="Motion Showreel 宣传片" loading="lazy"><div class="body"><h3>Motion Showreel 宣传片</h3><div class="meta">80 秒 · 多种风格</div><p>Skill 自己的宣传片。一个橙色的点每拍换一种媒介重画一遍（水墨、剪纸、孔版印刷、CRT、拼贴、玻璃、黏土……），最后炸成 22 种风格同时运行的一面墙；配乐的配器跟着媒介一起换。</p></div></article>
+<article class="work"><img src="../motion-showreel-gallery/preview/afterglow.webp" alt="AFTERGLOW" loading="lazy"><div class="body"><h3>AFTERGLOW</h3><div class="meta">19 秒 · synthwave-neon</div><p>虚构专辑的片头。镜头贴地穿过一道道霓虹门，穿过最后一道之后黑半拍，镀铬大字在 drop 上从地平线里弹起来。</p></div></article>
+<article class="work"><img src="../motion-showreel-gallery/preview/boink.webp" alt="boink" loading="lazy"><div class="body"><h3>boink</h3><div class="meta">18 秒 · soft-3d-toy</div><p>一镜到底的连锁反应（对标本田「Cog」广告）。每块多米诺骨牌是一个马林巴音；果冻砸地后，一圈挤压冲击波扫过整个世界，开场那颗小球最后落成字母 i 上的点。</p></div></article>
+<article class="work"><img src="../motion-showreel-gallery/preview/last-stroke.webp" alt="最后一笔 LAST STROKE" loading="lazy"><div class="body"><h3>最后一笔 LAST STROKE</h3><div class="meta">30 秒 · 自定义「墨线火柴人」</div><p>虚构小游戏预告：你画下的每一笔都会成真。主角一笔横穿 40 个敌人，全片唯一一拍完全静音，然后所有敌人炸成墨点，那一笔变成片名。</p></div></article>
+<article class="work"><img src="../motion-showreel-gallery/preview/umbra.webp" alt="UMBRA 本影" loading="lazy"><div class="body"><h3>UMBRA 本影</h3><div class="meta">27 秒 · cinematic-title</div><p>虚构日全食电影的片头，2.39:1 黑边。一拍绝对静音之后，最后一颗贝利珠炸成钻石环，片名在月亮的黑盘里显影。</p></div></article>
+    </div>
+    <div class="gridwrap">
+      <section class="group" data-group="图形与排版"><div class="grouphead"><h2>图形与排版</h2><span>5 种有预览</span></div><div class="grid"><article class="card" data-group="图形与排版" data-text="swiss-editorial 网格、一种字体、一个信号色，像印刷机一样精确 canvas / dom 作品集、logo、数据 理性、克制"><div class="media"><img src="../motion-showreel-gallery/preview/style-swiss-editorial.webp" alt="swiss-editorial 风格样片" loading="lazy"></div><div class="body"><h3><code>swiss-editorial</code><span class="badge">静帧</span></h3><p class="desc">网格、一种字体、一个信号色，像印刷机一样精确</p><dl><div><dt>技术</dt><dd>Canvas / DOM</dd></div><div><dt>用途</dt><dd>作品集、Logo、数据</dd></div><div><dt>情绪</dt><dd>理性、克制</dd></div></dl><a class="rule" href="../motion-showreel-gallery/styles/swiss-editorial.md">查看风格规则 ↗</a></div></article><article class="card" data-group="图形与排版" data-text="kinetic-brutalist 巨字、硬切、高对比，字就是画面 canvas / dom 金句卡点、作品集 冲击、躁动"><div class="media"><img src="../motion-showreel-gallery/preview/style-kinetic-brutalist.webp" alt="kinetic-brutalist 风格样片" loading="lazy"></div><div class="body"><h3><code>kinetic-brutalist</code><span class="badge">动图</span></h3><p class="desc">巨字、硬切、高对比，字就是画面</p><dl><div><dt>技术</dt><dd>Canvas / DOM</dd></div><div><dt>用途</dt><dd>金句卡点、作品集</dd></div><div><dt>情绪</dt><dd>冲击、躁动</dd></div></dl><a class="rule" href="../motion-showreel-gallery/styles/kinetic-brutalist.md">查看风格规则 ↗</a></div></article><article class="card" data-group="图形与排版" data-text="risograph-print 孔版印刷：套色错位、半调网点、纸纹 canvas + webgl 宣传片、logo、排版 温暖、手作"><div class="media"><img src="../motion-showreel-gallery/preview/style-risograph-print.webp" alt="risograph-print 风格样片" loading="lazy"></div><div class="body"><h3><code>risograph-print</code><span class="badge">静帧</span></h3><p class="desc">孔版印刷：套色错位、半调网点、纸纹</p><dl><div><dt>技术</dt><dd>Canvas + WebGL</dd></div><div><dt>用途</dt><dd>宣传片、Logo、排版</dd></div><div><dt>情绪</dt><dd>温暖、手作</dd></div></dl><a class="rule" href="../motion-showreel-gallery/styles/risograph-print.md">查看风格规则 ↗</a></div></article><article class="card" data-group="图形与排版" data-text="editorial-collage 杂志拼贴：剪纸边、胶带、照片碎片、手写标注 canvas / dom 宣传片、金句 活泼、潮流"><div class="media"><img src="../motion-showreel-gallery/preview/style-editorial-collage.webp" alt="editorial-collage 风格样片" loading="lazy"></div><div class="body"><h3><code>editorial-collage</code><span class="badge">静帧</span></h3><p class="desc">杂志拼贴：剪纸边、胶带、照片碎片、手写标注</p><dl><div><dt>技术</dt><dd>Canvas / DOM</dd></div><div><dt>用途</dt><dd>宣传片、金句</dd></div><div><dt>情绪</dt><dd>活泼、潮流</dd></div></dl><a class="rule" href="../motion-showreel-gallery/styles/editorial-collage.md">查看风格规则 ↗</a></div></article><article class="card" data-group="图形与排版" data-text="art-deco 装饰艺术：阶梯、扇面、平行镶条，装饰组织构图与开合 canvas / svg / three.js 品牌宣传、片头、logo 庄重、精致"><div class="media"><img src="../motion-showreel-gallery/preview/style-art-deco.webp" alt="art-deco 风格样片" loading="lazy"></div><div class="body"><h3><code>art-deco</code><span class="badge">动图</span></h3><p class="desc">装饰艺术：阶梯、扇面、平行镶条，装饰组织构图与开合</p><dl><div><dt>技术</dt><dd>Canvas / SVG / Three.js</dd></div><div><dt>用途</dt><dd>品牌宣传、片头、Logo</dd></div><div><dt>情绪</dt><dd>庄重、精致</dd></div></dl><a class="rule" href="../motion-showreel-gallery/styles/art-deco.md">查看风格规则 ↗</a></div></article></div></section>
+<section class="group" data-group="界面与产品"><div class="grouphead"><h2>界面与产品</h2><span>4 种有预览</span></div><div class="grid"><article class="card" data-group="界面与产品" data-text="minimal-ui 浅色、干净、弹簧手感的界面动效 dom / svg / canvas ui 演示、宣传片 精致、友好"><div class="media"><img src="../motion-showreel-gallery/preview/style-minimal-ui.webp" alt="minimal-ui 风格样片" loading="lazy"></div><div class="body"><h3><code>minimal-ui</code><span class="badge">静帧</span></h3><p class="desc">浅色、干净、弹簧手感的界面动效</p><dl><div><dt>技术</dt><dd>DOM / SVG / Canvas</dd></div><div><dt>用途</dt><dd>UI 演示、宣传片</dd></div><div><dt>情绪</dt><dd>精致、友好</dd></div></dl><a class="rule" href="../motion-showreel-gallery/styles/minimal-ui.md">查看风格规则 ↗</a></div></article><article class="card" data-group="界面与产品" data-text="isometric-infographic 等距视角的小世界，信息层层搭起来 canvas / svg 讲解、宣传片 清晰、俏皮"><div class="media"><img src="../motion-showreel-gallery/preview/style-isometric-infographic.webp" alt="isometric-infographic 风格样片" loading="lazy"></div><div class="body"><h3><code>isometric-infographic</code><span class="badge">静帧</span></h3><p class="desc">等距视角的小世界，信息层层搭起来</p><dl><div><dt>技术</dt><dd>Canvas / SVG</dd></div><div><dt>用途</dt><dd>讲解、宣传片</dd></div><div><dt>情绪</dt><dd>清晰、俏皮</dd></div></dl><a class="rule" href="../motion-showreel-gallery/styles/isometric-infographic.md">查看风格规则 ↗</a></div></article><article class="card" data-group="界面与产品" data-text="data-motion 数字和图表本身就是主角 canvas / svg 数据爆点、宣传片 可信、利落"><div class="media"><img src="../motion-showreel-gallery/preview/style-data-motion.webp" alt="data-motion 风格样片" loading="lazy"></div><div class="body"><h3><code>data-motion</code><span class="badge">静帧</span></h3><p class="desc">数字和图表本身就是主角</p><dl><div><dt>技术</dt><dd>Canvas / SVG</dd></div><div><dt>用途</dt><dd>数据爆点、宣传片</dd></div><div><dt>情绪</dt><dd>可信、利落</dd></div></dl><a class="rule" href="../motion-showreel-gallery/styles/data-motion.md">查看风格规则 ↗</a></div></article><article class="card" data-group="界面与产品" data-text="hologram-hud 全息空间界面：有深度的线框、扫描切面、锚定对象的标注 three.js + svg / dom 技术概念、系统讲解、片头 冷静、未来感"><div class="media"><img src="../motion-showreel-gallery/preview/style-hologram-hud.webp" alt="hologram-hud 风格样片" loading="lazy"></div><div class="body"><h3><code>hologram-hud</code><span class="badge">动图</span></h3><p class="desc">全息空间界面：有深度的线框、扫描切面、锚定对象的标注</p><dl><div><dt>技术</dt><dd>Three.js + SVG / DOM</dd></div><div><dt>用途</dt><dd>技术概念、系统讲解、片头</dd></div><div><dt>情绪</dt><dd>冷静、未来感</dd></div></dl><a class="rule" href="../motion-showreel-gallery/styles/hologram-hud.md">查看风格规则 ↗</a></div></article></div></section>
+<section class="group" data-group="复古与屏幕"><div class="grouphead"><h2>复古与屏幕</h2><span>3 种有预览</span></div><div class="grid"><article class="card" data-group="复古与屏幕" data-text="pixel-game 16-bit 像素：小画布放大、步进、调色板 canvas + webgl 作品集、循环、logo 怀旧、可爱"><div class="media"><img src="../motion-showreel-gallery/preview/style-pixel-game.webp" alt="pixel-game 风格样片" loading="lazy"></div><div class="body"><h3><code>pixel-game</code><span class="badge">静帧</span></h3><p class="desc">16-bit 像素：小画布放大、步进、调色板</p><dl><div><dt>技术</dt><dd>Canvas + WebGL</dd></div><div><dt>用途</dt><dd>作品集、循环、Logo</dd></div><div><dt>情绪</dt><dd>怀旧、可爱</dd></div></dl><a class="rule" href="../motion-showreel-gallery/styles/pixel-game.md">查看风格规则 ↗</a></div></article><article class="card" data-group="复古与屏幕" data-text="glitch-digital 数字故障：块状错位、像素排序、乱码重排，故障落在拍上 canvas + webgl 片头、金句卡点、电子音乐 叛逆、紧张"><div class="media"><img src="../motion-showreel-gallery/preview/style-glitch-digital.webp" alt="glitch-digital 风格样片" loading="lazy"></div><div class="body"><h3><code>glitch-digital</code><span class="badge">静帧</span></h3><p class="desc">数字故障：块状错位、像素排序、乱码重排，故障落在拍上</p><dl><div><dt>技术</dt><dd>Canvas + WebGL</dd></div><div><dt>用途</dt><dd>片头、金句卡点、电子音乐</dd></div><div><dt>情绪</dt><dd>叛逆、紧张</dd></div></dl><a class="rule" href="../motion-showreel-gallery/styles/glitch-digital.md">查看风格规则 ↗</a></div></article><article class="card" data-group="复古与屏幕" data-text="synthwave-neon 合成波：80 年代想象的未来，夜色、霓虹、镀铬，信号按主题挑 canvas + webgl / three.js 片头、音乐向 热烈、复古未来"><div class="media"><img src="../motion-showreel-gallery/preview/style-synthwave-neon.webp" alt="synthwave-neon 风格样片" loading="lazy"></div><div class="body"><h3><code>synthwave-neon</code><span class="badge">静帧</span></h3><p class="desc">合成波：80 年代想象的未来，夜色、霓虹、镀铬，信号按主题挑</p><dl><div><dt>技术</dt><dd>Canvas + WebGL / Three.js</dd></div><div><dt>用途</dt><dd>片头、音乐向</dd></div><div><dt>情绪</dt><dd>热烈、复古未来</dd></div></dl><a class="rule" href="../motion-showreel-gallery/styles/synthwave-neon.md">查看风格规则 ↗</a></div></article></div></section>
+<section class="group" data-group="3D 与材质"><div class="grouphead"><h2>3D 与材质</h2><span>2 种有预览</span></div><div class="grid"><article class="card" data-group="3D 与材质" data-text="glass-material 玻璃、金属和光，镜头在空间里慢慢运动 three.js 产品宣传、logo 高级、精密"><div class="media"><img src="../motion-showreel-gallery/preview/style-glass-material.webp" alt="glass-material 风格样片" loading="lazy"></div><div class="body"><h3><code>glass-material</code><span class="badge">动图</span></h3><p class="desc">玻璃、金属和光，镜头在空间里慢慢运动</p><dl><div><dt>技术</dt><dd>Three.js</dd></div><div><dt>用途</dt><dd>产品宣传、Logo</dd></div><div><dt>情绪</dt><dd>高级、精密</dd></div></dl><a class="rule" href="../motion-showreel-gallery/styles/glass-material.md">查看风格规则 ↗</a></div></article><article class="card" data-group="3D 与材质" data-text="liquid-shader 液态与流体：融球、金属液、噪声流动 webgl 着色器 片头、转场、logo 迷幻、流动"><div class="media"><img src="../motion-showreel-gallery/preview/style-liquid-shader.webp" alt="liquid-shader 风格样片" loading="lazy"></div><div class="body"><h3><code>liquid-shader</code><span class="badge">静帧</span></h3><p class="desc">液态与流体：融球、金属液、噪声流动</p><dl><div><dt>技术</dt><dd>WebGL 着色器</dd></div><div><dt>用途</dt><dd>片头、转场、Logo</dd></div><div><dt>情绪</dt><dd>迷幻、流动</dd></div></dl><a class="rule" href="../motion-showreel-gallery/styles/liquid-shader.md">查看风格规则 ↗</a></div></article></div></section>
+<section class="group" data-group="生成与抽象"><div class="grouphead"><h2>生成与抽象</h2><span>3 种有预览</span></div><div class="grid"><article class="card" data-group="生成与抽象" data-text="generative-geometry 规则生成的阵列、波、对称图形 canvas / webgl 循环、作品集、片头 催眠、秩序"><div class="media"><img src="../motion-showreel-gallery/preview/style-generative-geometry.webp" alt="generative-geometry 风格样片" loading="lazy"></div><div class="body"><h3><code>generative-geometry</code><span class="badge">静帧</span></h3><p class="desc">规则生成的阵列、波、对称图形</p><dl><div><dt>技术</dt><dd>Canvas / WebGL</dd></div><div><dt>用途</dt><dd>循环、作品集、片头</dd></div><div><dt>情绪</dt><dd>催眠、秩序</dd></div></dl><a class="rule" href="../motion-showreel-gallery/styles/generative-geometry.md">查看风格规则 ↗</a></div></article><article class="card" data-group="生成与抽象" data-text="particle-field 成千上万的点：流动、聚合、组字、炸开 canvas / webgl / three.js 签名时刻、logo 宏大、科技"><div class="media"><img src="../motion-showreel-gallery/preview/style-particle-field.webp" alt="particle-field 风格样片" loading="lazy"></div><div class="body"><h3><code>particle-field</code><span class="badge">动图</span></h3><p class="desc">成千上万的点：流动、聚合、组字、炸开</p><dl><div><dt>技术</dt><dd>Canvas / WebGL / Three.js</dd></div><div><dt>用途</dt><dd>签名时刻、Logo</dd></div><div><dt>情绪</dt><dd>宏大、科技</dd></div></dl><a class="rule" href="../motion-showreel-gallery/styles/particle-field.md">查看风格规则 ↗</a></div></article><article class="card" data-group="生成与抽象" data-text="soft-organic 柔光有机：颗粒渐变、慢慢变形的形状、衬线斜体 webgl / canvas 品牌情绪片、生活方式宣传 温暖、安静"><div class="media"><img src="../motion-showreel-gallery/preview/style-soft-organic.webp" alt="soft-organic 风格样片" loading="lazy"></div><div class="body"><h3><code>soft-organic</code><span class="badge">静帧</span></h3><p class="desc">柔光有机：颗粒渐变、慢慢变形的形状、衬线斜体</p><dl><div><dt>技术</dt><dd>WebGL / Canvas</dd></div><div><dt>用途</dt><dd>品牌情绪片、生活方式宣传</dd></div><div><dt>情绪</dt><dd>温暖、安静</dd></div></dl><a class="rule" href="../motion-showreel-gallery/styles/soft-organic.md">查看风格规则 ↗</a></div></article></div></section>
+<section class="group" data-group="插画与漫画"><div class="grouphead"><h2>插画与漫画</h2><span>4 种有预览</span></div><div class="grid"><article class="card" data-group="插画与漫画" data-text="comic-pop 漫画分格：粗墨线、网点、速度线、拟声大字 canvas 金句卡点、游戏预告、功能演示 热血、幽默"><div class="media"><img src="../motion-showreel-gallery/preview/style-comic-pop.webp" alt="comic-pop 风格样片" loading="lazy"></div><div class="body"><h3><code>comic-pop</code><span class="badge">静帧</span></h3><p class="desc">漫画分格：粗墨线、网点、速度线、拟声大字</p><dl><div><dt>技术</dt><dd>Canvas</dd></div><div><dt>用途</dt><dd>金句卡点、游戏预告、功能演示</dd></div><div><dt>情绪</dt><dd>热血、幽默</dd></div></dl><a class="rule" href="../motion-showreel-gallery/styles/comic-pop.md">查看风格规则 ↗</a></div></article><article class="card" data-group="插画与漫画" data-text="flat-vector 扁平插画：无描边色块的小世界，镜头在尺度之间穿行 canvas / svg 原理讲解、品牌故事 清晰、亲和"><div class="media"><img src="../motion-showreel-gallery/preview/style-flat-vector.webp" alt="flat-vector 风格样片" loading="lazy"></div><div class="body"><h3><code>flat-vector</code><span class="badge">静帧</span></h3><p class="desc">扁平插画：无描边色块的小世界，镜头在尺度之间穿行</p><dl><div><dt>技术</dt><dd>Canvas / SVG</dd></div><div><dt>用途</dt><dd>原理讲解、品牌故事</dd></div><div><dt>情绪</dt><dd>清晰、亲和</dd></div></dl><a class="rule" href="../motion-showreel-gallery/styles/flat-vector.md">查看风格规则 ↗</a></div></article><article class="card" data-group="插画与漫画" data-text="guochao 国潮纹样：传统纹样和色彩，现代的版式和节奏 canvas / svg 节庆营销、国货宣传、logo 喜庆、雅致"><div class="media"><img src="../motion-showreel-gallery/preview/style-guochao.webp" alt="guochao 风格样片" loading="lazy"></div><div class="body"><h3><code>guochao</code><span class="badge">静帧</span></h3><p class="desc">国潮纹样：传统纹样和色彩，现代的版式和节奏</p><dl><div><dt>技术</dt><dd>Canvas / SVG</dd></div><div><dt>用途</dt><dd>节庆营销、国货宣传、Logo</dd></div><div><dt>情绪</dt><dd>喜庆、雅致</dd></div></dl><a class="rule" href="../motion-showreel-gallery/styles/guochao.md">查看风格规则 ↗</a></div></article><article class="card" data-group="插画与漫画" data-text="painterly 油画笔触：方向场笔触、区域色组，画是活的 canvas 品牌情绪片、文化艺术、片头 浓烈、怀旧"><div class="media"><img src="../motion-showreel-gallery/preview/style-painterly.webp" alt="painterly 风格样片" loading="lazy"></div><div class="body"><h3><code>painterly</code><span class="badge">静帧</span></h3><p class="desc">油画笔触：方向场笔触、区域色组，画是活的</p><dl><div><dt>技术</dt><dd>Canvas</dd></div><div><dt>用途</dt><dd>品牌情绪片、文化艺术、片头</dd></div><div><dt>情绪</dt><dd>浓烈、怀旧</dd></div></dl><a class="rule" href="../motion-showreel-gallery/styles/painterly.md">查看风格规则 ↗</a></div></article></div></section>
+<section class="group" data-group="手作"><div class="grouphead"><h2>手作</h2><span>3 种有预览</span></div><div class="grid"><article class="card" data-group="手作" data-text="ink-wash 水墨：晕染、飞白、留白 canvas / webgl 东方题材、片头 意境、沉静"><div class="media"><img src="../motion-showreel-gallery/preview/style-ink-wash.webp" alt="ink-wash 风格样片" loading="lazy"></div><div class="body"><h3><code>ink-wash</code><span class="badge">静帧</span></h3><p class="desc">水墨：晕染、飞白、留白</p><dl><div><dt>技术</dt><dd>Canvas / WebGL</dd></div><div><dt>用途</dt><dd>东方题材、片头</dd></div><div><dt>情绪</dt><dd>意境、沉静</dd></div></dl><a class="rule" href="../motion-showreel-gallery/styles/ink-wash.md">查看风格规则 ↗</a></div></article><article class="card" data-group="手作" data-text="paper-cut 纸艺分层：剪纸、投影、纸纹、立体书 canvas / three.js 宣传片、节日、讲解 温暖、精巧"><div class="media"><img src="../motion-showreel-gallery/preview/style-paper-cut.webp" alt="paper-cut 风格样片" loading="lazy"></div><div class="body"><h3><code>paper-cut</code><span class="badge">静帧</span></h3><p class="desc">纸艺分层：剪纸、投影、纸纹、立体书</p><dl><div><dt>技术</dt><dd>Canvas / Three.js</dd></div><div><dt>用途</dt><dd>宣传片、节日、讲解</dd></div><div><dt>情绪</dt><dd>温暖、精巧</dd></div></dl><a class="rule" href="../motion-showreel-gallery/styles/paper-cut.md">查看风格规则 ↗</a></div></article><article class="card" data-group="手作" data-text="ukiyo-e 浮世绘木版：主版墨线、分版套色、局部渐层与斜向截景 canvas / svg / webgl 文化工艺、旅行片头、品牌故事 平和、有力"><div class="media"><img src="../motion-showreel-gallery/preview/style-ukiyo-e.webp" alt="ukiyo-e 风格样片" loading="lazy"></div><div class="body"><h3><code>ukiyo-e</code><span class="badge">动图</span></h3><p class="desc">浮世绘木版：主版墨线、分版套色、局部渐层与斜向截景</p><dl><div><dt>技术</dt><dd>Canvas / SVG / WebGL</dd></div><div><dt>用途</dt><dd>文化工艺、旅行片头、品牌故事</dd></div><div><dt>情绪</dt><dd>平和、有力</dd></div></dl><a class="rule" href="../motion-showreel-gallery/styles/ukiyo-e.md">查看风格规则 ↗</a></div></article></div></section>
+    </div>
+    <div class="no">
+      <h3>仅规则、暂无官方预览 · 19 种</h3>
+      <div class="chips"><span class="chip" title="一笔线描：连续路径勾出轮廓，也串起事物之间的关系"><code>one-line</code></span><span class="chip" title="数学／概念形变：保住对象对应关系，让推理在连续变化中可见"><code>concept-morph</code></span><span class="chip" title="发布会：深色舞台、聚光、大数字、产品英雄镜头"><code>dark-keynote</code></span><span class="chip" title="工程蓝图：投影、尺寸线、剖面与装配关系，逐层解释结构"><code>blueprint</code></span><span class="chip" title="像素立体场景：平面像素角色走入有光照、遮挡与纵深的布景"><code>pixel-diorama</code></span><span class="chip" title="显像管和录像带：扫描线、色差、跟踪噪声"><code>crt-vhs</code></span><span class="chip" title="终端：等宽字符、光标、ASCII 图形"><code>terminal-ascii</code></span><span class="chip" title="软萌 3D：圆润、哑光、黏土和玩具感"><code>soft-3d-toy</code></span><span class="chip" title="彩色玻璃镶嵌：金属接缝分隔透光色片，彩光随背光落入空间"><code>stained-glass</code></span><span class="chip" title="移轴微缩：俯斜视角、选择性焦点和局部活动，缩小一个世界"><code>tilt-shift-miniature</code></span><span class="chip" title="80 年代赛璐璐动画：手绘背景、硬边色层、有限姿态与摄影台镜头"><code>cel-anime-80s</code></span><span class="chip" title="橡皮管动画：连续曲肢、挤压伸展、蓄力与反应驱动表演"><code>rubber-hose</code></span><span class="chip" title="白板手绘解说：分笔绘制与箭头逐步说明关系，保留可回看的全局图"><code>whiteboard-explainer</code></span><span class="chip" title="蜡笔、彩铅、水彩的绘本"><code>crayon-storybook</code></span><span class="chip" title="铜版雕刻：随形排线、交叉刻线、纸上图谱"><code>copperplate-engraving</code></span><span class="chip" title="透光皮影：染色镂空、关节操纵与幕布背光，叠片加深"><code>shadow-puppet</code></span><span class="chip" title="泥金手抄本：羊皮纸、墨字与金饰组成书页，装饰里发生局部故事"><code>illuminated-manuscript</code></span><span class="chip" title="电影片头：宽银幕、胶片颗粒、慢推、衬线大字"><code>cinematic-title</code></span><span class="chip" title="每个年代一种媒介，一根线串起整部片"><code>mixed-media-era</code></span></div>
+      <p class="note">这些风格此刻没有现成样片，但规则 Markdown 齐全，可以按规则现场渲一张关键帧（或动图）再决定用不用。</p>
+    </div>
+    <img src="style-previews-contact-sheet.png" alt="24 种有官方预览的风格一图总览" style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;margin-top:18px">
+    <p class="note">↑ 24 种有官方预览的风格总览（第一帧；LOOP 为 6 段循环动图之一），单卡动图请打开上方完整图鉴。</p>
+  </section>
+
+  <section>
+    <div class="sechead"><h2>D · 磁盘上有、但没装进 DSH 的动效 Skill</h2><small>vendor/open-design/skills，可随时接进来</small></div>
+    <table>
+      <thead><tr><th>Skill</th><th>做什么</th></tr></thead>
+      <tbody><tr><td><code>motion-design</code></td><td>动效规划：brief、节拍表、视觉连续性、字体、节奏与时间轴落地</td></tr>
+<tr><td><code>motion-lab</code></td><td>160 个 HTML/CSS/JS 动效案例与中英文索引（基础、文字、交互、高级）</td></tr>
+<tr><td><code>animate</code></td><td>界面动效实现：缓动、弹簧、打断、退场、减少动态</td></tr>
+<tr><td><code>emilkowalski-motion</code></td><td>产品级微交互与状态转场，讲究克制</td></tr>
+<tr><td><code>ui-animation</code></td><td>从参考录屏量出时长、缓动、弹簧与手势，复刻界面动效</td></tr>
+<tr><td><code>review-animations</code></td><td>按高工艺标准审查动画代码</td></tr>
+<tr><td><code>shader-dev</code></td><td>GLSL：光线步进、流体模拟、粒子、程序生成</td></tr>
+<tr><td><code>remotion</code></td><td>用 React 做可复现的程序化视频</td></tr>
+<tr><td><code>threejs</code></td><td>Three.js 3D 场景、材质、后处理</td></tr>
+<tr><td><code>gsap-core / timeline / scrolltrigger</code></td><td>GSAP 基础补间、时间轴编排、滚动驱动动效</td></tr>
+<tr><td><code>chat-motion-overlay</code></td><td>从逐字稿或截图生成聊天气泡动效，透明视频就绪</td></tr>
+<tr><td><code>huashu-art-motion</code></td><td>35 种艺术风格配方 + 9 种解说语法，确定性 Canvas 绘制</td></tr>
+<tr><td><code>oil-motion</code></td><td>把视频 / 序列帧编译成滚动、指针、拖动、状态驱动的网页动效</td></tr></tbody>
+    </table>
+    <p class="note">这些在 <code>vendor/open-design/skills/</code> 里，只在本工作区有，没装进 DSH（所以不在当前可用技能清单里）。另外 <code>vendor/open-design</code> 还有一批视频模板，带 preview.png / preview.mp4 封面和样片，但不属于 Skill 预览图。</p>
+  </section>
+</div>
+
+<footer>
+  <p>生成日期：2026-12-19 · 图鉴目录：<code>out/motion-skills-index/</code></p>
+  <p>预览图来自 <code>out/motion-showreel-gallery/</code>（motion-showreel 官方样片与关键帧，版权归原作者 ConardLi/garden-skills）；规则文件在同目录 <code>styles/</code>。</p>
+  <p>已装 Skill 位置：<code>~/.dsh/skills/motion-showreel</code>（v0.2.2）等 · 统计口径：本机 DSH 当前可用技能清单。</p>
+</footer>
+</body>
+</html>
