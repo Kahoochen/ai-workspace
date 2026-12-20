@@ -41,3 +41,10 @@ AI 一次性读太多内容会稀释重点。技能写成独立目录后，只�
 | `motion-showreel-gallery/` | 43 种风格图鉴：24 张官方预览（6 动图 + 18 静帧）+ 5 支成品 + 43 份规则 |
 | `motion-skills-index/` | 动效 Skill 总清单与 24 种有预览风格总览图 |
 | `motion-skills-library/` | 上述动效资料的 Agent 读取入口 |
+| `shouzhuo-sfx/` | 给固定时间轴的代码动画 / 口播视频搭配同步动作音效：读取动画代码或成片时间轴，用 Click / Type / Select / Whoosh 四个合成引擎生成 WAV 与时间表，可合入成片（收录自 [Shouzhuo03/Shouzhuo-SFX-skill](https://github.com/Shouzhuo03/Shouzhuo-SFX-skill)，MIT） |
+
+## 给 AI 的使用指令（shouzhuo-sfx）
+
+把下面这段直接发给支持 Skills 的 AI：
+
+> 读取 https://github.com/Kahoochen/ai-workspace/tree/main/skills/shouzhuo-sfx/SKILL.md 以及它引用的 references/actions.md、references/motion-extraction.md，按这个 Skill 给我的动画视频配同步音效。工程/成片在：<填路径>。先分析动作与时间轴，再写 actions.json，用 scripts/render_sfx.py 渲染出 sfx.wav 和 sfx.cues.json；如果有 visual.mp4，再用 --video 合成成片。交付前校验 engine_summary 和 warnings。
