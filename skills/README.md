@@ -48,3 +48,7 @@ AI 一次性读太多内容会稀释重点。技能写成独立目录后，只�
 把下面这段直接发给支持 Skills 的 AI：
 
 > 读取 https://github.com/Kahoochen/ai-workspace/tree/main/skills/shouzhuo-sfx/SKILL.md 以及它引用的 references/actions.md、references/motion-extraction.md，按这个 Skill 给我的动画视频配同步音效。工程/成片在：<填路径>。先分析动作与时间轴，再写 actions.json，用 scripts/render_sfx.py 渲染出 sfx.wav 和 sfx.cues.json；如果有 visual.mp4，再用 --video 合成成片。交付前校验 engine_summary 和 warnings。
+
+## 外部 Skill 合集（2026-12-20）
+
+2026 十大 AI Skill 已 fork 到 Kahoochen 账号；用途、许可证、依赖和安装命令见 [AI-Skill精选合集.md](AI-Skill精选合集.md)。
