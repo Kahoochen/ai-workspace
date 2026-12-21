@@ -1,6 +1,6 @@
 # 我的 Skill 总表（全量）
 
-> 2026-12-21 更新。共 **183** 个：2026-12-20 的 178 个 + 新增 5 个代码动画风格库（已 fork 到 GitHub 并在本机安装）。
+> 2026-12-21 更新。共 **184** 个：2026-12-20 的 178 个 + 新增 5 个代码动画风格库（已 fork 到 GitHub 并在本机安装）+ 新增 1 个自研 Skill `lauren-tan-agent-ops`（已开源到本仓库并安装）。
 >
 > - 范围：本机 Claude Code / Codex / Cursor / DSH 技能目录 + `ai-workspace` 仓库 + GitHub fork。DSH 内置/插件系统技能不算。
 > - 「调用指令」是发给 AI 的话；「在哪用 / 状态」里的工具列表明装在哪。标「未装」的先按 [AI-Skill精选合集.md](AI-Skill精选合集.md) 安装；5 个风格库见 [风格库精选.md](风格库精选.md)。
@@ -49,7 +49,7 @@
 | 办公 / PPT | 2 |
 | 办公 / 文档 | 2 |
 | 办公 / 套件 | 1 |
-| 工程 / 元技能 | 18 |
+| 工程 / 元技能 | 19 |
 | 工程 / 开发 | 14 |
 | 工程 / 自动化 | 7 |
 | 工程 / 效率 | 1 |
@@ -210,39 +210,40 @@
 | 148 | `dsh-plugins-off-c-drive` | 把 DSH 插件/profile/pnpm store 从 C 盘迁到其它盘（junction） | 工程 / 元技能 | `用 dsh-plugins-off-c-drive 帮我把 DSH 插件迁到 <盘>` | 已装：DSH |
 | 149 | `evidence-learning-loop` | 从纠错/失败/工具异常/复盘中积累经验，并晋升为可复用规则或 Skill | 工程 / 元技能 | `用 evidence-learning-loop 把这次失败复盘成可复用规则` | 已装：Codex |
 | 150 | `huashu-nuwa` | 输入人名/主题 → 深度调研、提炼思维框架、生成人物 Skill | 工程 / 元技能 | `用 huashu-nuwa 蒸馏「<人名/主题>」的思维方式，做成一个 Skill` | 已装：Claude Code |
-| 151 | `migrate-to-skills` | 把 Cursor rules（.mdc）和斜杠命令转成 Agent Skills | 工程 / 元技能 | `在 Cursor 里用 migrate-to-skills 把这些 rules/commands 转成 Skill：<路径>` | 已装：Cursor 内置 |
-| 152 | `plugin-creator` | 创建/脚手架 Codex 插件目录（.codex-plugin/plugin.json） | 工程 / 元技能 | `用 plugin-creator 新建一个 Codex 插件：<功能>` | 已装：Codex |
-| 153 | `runtime-skill-guard` | 运行高危/第三方 Skill 前后对比权限边界、工具调用、文件范围、网络与外部写入 | 工程 / 元技能 | `用 runtime-skill-guard 监控我运行这个 Skill 是否越权` | 已装：Codex |
-| 154 | `safe-skill-discovery` | 为任务发现/比较候选 Skill/工具，安装前强制做安全审查 | 工程 / 元技能 | `用 safe-skill-discovery 帮我找做 <任务> 的 Skill，并先做安全审查` | 已装：Codex |
-| 155 | `skill-creator` | 创建/更新有效 Skill 的指南 | 工程 / 元技能 | `用 skill-creator 帮我新建/改进一个 Skill：<需求>` | 已装：Codex |
-| 156 | `skill-installer` | 从精选清单或 GitHub 仓库安装 Codex Skill | 工程 / 元技能 | `用 skill-installer 从 <仓库> 安装 Skill` | 已装：Codex |
-| 157 | `skill-vetter` | 安装前安全审查 Skill：红线、权限、来源 | 工程 / 元技能 | `用 skill-vetter 审查这个 Skill 能不能装：<仓库>` | 已装：Codex |
-| 158 | `babysit` | 盯 PR：处理评论、解决明确冲突、修 CI，保持可合并 | 工程 / 开发 | `在 Cursor 里用 babysit 让这个 PR 保持可合并：<PR 链接>` | 已装：Cursor 内置 |
-| 159 | `canvas` | 在聊天旁生成可打开的实时 React Canvas 应用 | 工程 / 开发 | `在 Cursor 里用 canvas 把 <需求> 做成一个可交互的 React 小应用` | 已装：Cursor 内置 |
-| 160 | `migrate-to-builds` | 验证 Cloud Agent 预构建环境迁移并给改动建议 | 工程 / 开发 | `在 Cursor 里用 migrate-to-builds 检查这个项目迁到预构建环境的改动` | 已装：Cursor 内置 |
-| 161 | `origin` | 安装/登录/更新/修复 Cursor 的 origin CLI | 工程 / 开发 | `在 Cursor 里用 origin 登录/修复 origin CLI` | 已装：Cursor 内置 |
-| 162 | `review` | 用 Bugbot 或 Security Review 子代理审查代码改动 | 工程 / 开发 | `在 Cursor 里用 review 审查这次代码改动` | 已装：Cursor 内置 |
-| 163 | `review-agent` | 只读、缺陷优先的代码审查，返回可操作问题 | 工程 / 开发 | `用 review-agent 审查这次改动，按严重程度列出问题：<diff>` | 已装：Codex |
-| 164 | `review-bugbot` | 用 Bugbot 审查代码改动 | 工程 / 开发 | `在 Cursor 里用 review-bugbot 审查这次改动` | 已装：Cursor 内置 |
-| 165 | `review-security` | 用 Security Review 子代理审查安全 | 工程 / 开发 | `在 Cursor 里用 review-security 审查这次改动的安全` | 已装：Cursor 内置 |
-| 166 | `sdk` | 用 Cursor SDK（TypeScript @cursor/sdk / Python）构建应用、脚本、CI、自动化 | 工程 / 开发 | `用 sdk 写一个基于 Cursor SDK 的 <脚本/自动化>` | 已装：Cursor 内置 |
-| 167 | `shell` | 把 /shell 后面的内容当字面 shell 命令执行 | 工程 / 开发 | `在 Cursor 里 /shell <命令>` | 已装：Cursor 内置 |
-| 168 | `split-to-prs` | 把当前改动拆成多个可审查的小 PR | 工程 / 开发 | `在 Cursor 里用 split-to-prs 把这次改动拆成几个 PR` | 已装：Cursor 内置 |
-| 169 | `statusline` | 配置 Cursor CLI 自定义状态栏 | 工程 / 开发 | `在 Cursor 里用 statusline 配置自定义状态栏：<内容>` | 已装：Cursor 内置 |
-| 170 | `update-cli-config` | 查看/修改 Cursor CLI 配置（~/.cursor/cli-config.json） | 工程 / 开发 | `在 Cursor 里用 update-cli-config 修改 <配置项>` | 已装：Cursor 内置 |
-| 171 | `update-cursor-settings` | 修改 Cursor/VSCode 用户设置 settings.json | 工程 / 开发 | `在 Cursor 里用 update-cursor-settings 修改 <设置项>` | 已装：Cursor 内置 |
-| 172 | `automate` | 创建 Cursor Automations | 工程 / 自动化 | `在 Cursor 里用 automate 创建一个自动化任务：<触发条件 → 动作>` | 已装：Cursor 内置 |
-| 173 | `create-hook` | 创建 Cursor hooks / hooks.json / hook 脚本 | 工程 / 自动化 | `在 Cursor 里用 create-hook 创建一个 hook：<事件 → 执行什么>` | 已装：Cursor 内置 |
-| 174 | `goal` | 给 Cursor 设一个坚持到完成的目标 | 工程 / 自动化 | `在 Cursor 里用 goal 设一个目标并做到完成：<目标>` | 已装：Cursor 内置 |
-| 175 | `loop` | 按间隔重复运行提示/技能 | 工程 / 自动化 | `在 Cursor 里 /loop 5m <要做的事>` | 已装：Cursor 内置 |
-| 176 | `new-repo` | 给当前项目创建 Cursor 托管仓库并推送 | 工程 / 自动化 | `在 Cursor 里用 new-repo 给当前项目建个仓并推送` | 已装：Cursor 内置 |
-| 177 | `share` | 保存/备份/分享当前项目到 Cursor（创建非公开仓库） | 工程 / 自动化 | `在 Cursor 里用 share 保存/分享这个项目` | 已装：Cursor 内置 |
-| 178 | `subscribe` | 订阅外部事件（GitHub CI、PR、Slack、Linear）并等待结果 | 工程 / 自动化 | `在 Cursor 里用 subscribe 等 <事件> 完成` | 已装：Cursor 内置 |
-| 179 | `rename-chat` | 按当前话题重命名聊天 | 工程 / 效率 | `在 Cursor 里 /rename-chat <跟当前话题匹配的名字>` | 已装：Cursor 内置 |
-| 180 | `career-ops` | AI 求职代理：搜职位、按画像打分、筛公司、简历/材料、投递跟踪 | 求职 / 效率 | `用 career-ops 按我的背景筛公司、给简历打分并改一版：<背景/岗位链接>` | Fork（未装） |
-| 181 | `chatcut-doctor` | 诊断 ChatCut 故障：MCP 连接、更新、导出、项目打不开 | 工具 / 帮助 | `ChatCut 出问题了，用 chatcut-doctor 诊断：<症状>` | 已装：Claude Code / DSH |
-| 182 | `chatcut-product-help` | ChatCut 功能/版本/排障/积分/订阅/安装/定价 | 工具 / 帮助 | `用 chatcut-product-help 查一下 ChatCut 的 <功能/积分/订阅>` | 已装：Claude Code / DSH |
-| 183 | `openai-docs` | Codex 模型/定价/定时任务/技能/设置/排障/自动化/自定义文档 | 工具 / 帮助 | `用 openai-docs 查一下 Codex 的 <功能/定价/设置>` | 已装：Codex |
+| 151 | `lauren-tan-agent-ops` | Agent 工作法：先复述目标与验收 → 建验证 → 把错误变成硬规则 → 独立裁判 eval → 小规模建立信任后再并行 | 工程 / 元技能 | `用 lauren-tan-agent-ops 做「<任务>」：开工前先复述目标、列 5 条完成标准，交付时给真实证据` | 已装：Claude Code / Codex / Cursor / DSH；仓库 |
+| 152 | `migrate-to-skills` | 把 Cursor rules（.mdc）和斜杠命令转成 Agent Skills | 工程 / 元技能 | `在 Cursor 里用 migrate-to-skills 把这些 rules/commands 转成 Skill：<路径>` | 已装：Cursor 内置 |
+| 153 | `plugin-creator` | 创建/脚手架 Codex 插件目录（.codex-plugin/plugin.json） | 工程 / 元技能 | `用 plugin-creator 新建一个 Codex 插件：<功能>` | 已装：Codex |
+| 154 | `runtime-skill-guard` | 运行高危/第三方 Skill 前后对比权限边界、工具调用、文件范围、网络与外部写入 | 工程 / 元技能 | `用 runtime-skill-guard 监控我运行这个 Skill 是否越权` | 已装：Codex |
+| 155 | `safe-skill-discovery` | 为任务发现/比较候选 Skill/工具，安装前强制做安全审查 | 工程 / 元技能 | `用 safe-skill-discovery 帮我找做 <任务> 的 Skill，并先做安全审查` | 已装：Codex |
+| 156 | `skill-creator` | 创建/更新有效 Skill 的指南 | 工程 / 元技能 | `用 skill-creator 帮我新建/改进一个 Skill：<需求>` | 已装：Codex |
+| 157 | `skill-installer` | 从精选清单或 GitHub 仓库安装 Codex Skill | 工程 / 元技能 | `用 skill-installer 从 <仓库> 安装 Skill` | 已装：Codex |
+| 158 | `skill-vetter` | 安装前安全审查 Skill：红线、权限、来源 | 工程 / 元技能 | `用 skill-vetter 审查这个 Skill 能不能装：<仓库>` | 已装：Codex |
+| 159 | `babysit` | 盯 PR：处理评论、解决明确冲突、修 CI，保持可合并 | 工程 / 开发 | `在 Cursor 里用 babysit 让这个 PR 保持可合并：<PR 链接>` | 已装：Cursor 内置 |
+| 160 | `canvas` | 在聊天旁生成可打开的实时 React Canvas 应用 | 工程 / 开发 | `在 Cursor 里用 canvas 把 <需求> 做成一个可交互的 React 小应用` | 已装：Cursor 内置 |
+| 161 | `migrate-to-builds` | 验证 Cloud Agent 预构建环境迁移并给改动建议 | 工程 / 开发 | `在 Cursor 里用 migrate-to-builds 检查这个项目迁到预构建环境的改动` | 已装：Cursor 内置 |
+| 162 | `origin` | 安装/登录/更新/修复 Cursor 的 origin CLI | 工程 / 开发 | `在 Cursor 里用 origin 登录/修复 origin CLI` | 已装：Cursor 内置 |
+| 163 | `review` | 用 Bugbot 或 Security Review 子代理审查代码改动 | 工程 / 开发 | `在 Cursor 里用 review 审查这次代码改动` | 已装：Cursor 内置 |
+| 164 | `review-agent` | 只读、缺陷优先的代码审查，返回可操作问题 | 工程 / 开发 | `用 review-agent 审查这次改动，按严重程度列出问题：<diff>` | 已装：Codex |
+| 165 | `review-bugbot` | 用 Bugbot 审查代码改动 | 工程 / 开发 | `在 Cursor 里用 review-bugbot 审查这次改动` | 已装：Cursor 内置 |
+| 166 | `review-security` | 用 Security Review 子代理审查安全 | 工程 / 开发 | `在 Cursor 里用 review-security 审查这次改动的安全` | 已装：Cursor 内置 |
+| 167 | `sdk` | 用 Cursor SDK（TypeScript @cursor/sdk / Python）构建应用、脚本、CI、自动化 | 工程 / 开发 | `用 sdk 写一个基于 Cursor SDK 的 <脚本/自动化>` | 已装：Cursor 内置 |
+| 168 | `shell` | 把 /shell 后面的内容当字面 shell 命令执行 | 工程 / 开发 | `在 Cursor 里 /shell <命令>` | 已装：Cursor 内置 |
+| 169 | `split-to-prs` | 把当前改动拆成多个可审查的小 PR | 工程 / 开发 | `在 Cursor 里用 split-to-prs 把这次改动拆成几个 PR` | 已装：Cursor 内置 |
+| 170 | `statusline` | 配置 Cursor CLI 自定义状态栏 | 工程 / 开发 | `在 Cursor 里用 statusline 配置自定义状态栏：<内容>` | 已装：Cursor 内置 |
+| 171 | `update-cli-config` | 查看/修改 Cursor CLI 配置（~/.cursor/cli-config.json） | 工程 / 开发 | `在 Cursor 里用 update-cli-config 修改 <配置项>` | 已装：Cursor 内置 |
+| 172 | `update-cursor-settings` | 修改 Cursor/VSCode 用户设置 settings.json | 工程 / 开发 | `在 Cursor 里用 update-cursor-settings 修改 <设置项>` | 已装：Cursor 内置 |
+| 173 | `automate` | 创建 Cursor Automations | 工程 / 自动化 | `在 Cursor 里用 automate 创建一个自动化任务：<触发条件 → 动作>` | 已装：Cursor 内置 |
+| 174 | `create-hook` | 创建 Cursor hooks / hooks.json / hook 脚本 | 工程 / 自动化 | `在 Cursor 里用 create-hook 创建一个 hook：<事件 → 执行什么>` | 已装：Cursor 内置 |
+| 175 | `goal` | 给 Cursor 设一个坚持到完成的目标 | 工程 / 自动化 | `在 Cursor 里用 goal 设一个目标并做到完成：<目标>` | 已装：Cursor 内置 |
+| 176 | `loop` | 按间隔重复运行提示/技能 | 工程 / 自动化 | `在 Cursor 里 /loop 5m <要做的事>` | 已装：Cursor 内置 |
+| 177 | `new-repo` | 给当前项目创建 Cursor 托管仓库并推送 | 工程 / 自动化 | `在 Cursor 里用 new-repo 给当前项目建个仓并推送` | 已装：Cursor 内置 |
+| 178 | `share` | 保存/备份/分享当前项目到 Cursor（创建非公开仓库） | 工程 / 自动化 | `在 Cursor 里用 share 保存/分享这个项目` | 已装：Cursor 内置 |
+| 179 | `subscribe` | 订阅外部事件（GitHub CI、PR、Slack、Linear）并等待结果 | 工程 / 自动化 | `在 Cursor 里用 subscribe 等 <事件> 完成` | 已装：Cursor 内置 |
+| 180 | `rename-chat` | 按当前话题重命名聊天 | 工程 / 效率 | `在 Cursor 里 /rename-chat <跟当前话题匹配的名字>` | 已装：Cursor 内置 |
+| 181 | `career-ops` | AI 求职代理：搜职位、按画像打分、筛公司、简历/材料、投递跟踪 | 求职 / 效率 | `用 career-ops 按我的背景筛公司、给简历打分并改一版：<背景/岗位链接>` | Fork（未装） |
+| 182 | `chatcut-doctor` | 诊断 ChatCut 故障：MCP 连接、更新、导出、项目打不开 | 工具 / 帮助 | `ChatCut 出问题了，用 chatcut-doctor 诊断：<症状>` | 已装：Claude Code / DSH |
+| 183 | `chatcut-product-help` | ChatCut 功能/版本/排障/积分/订阅/安装/定价 | 工具 / 帮助 | `用 chatcut-product-help 查一下 ChatCut 的 <功能/积分/订阅>` | 已装：Claude Code / DSH |
+| 184 | `openai-docs` | Codex 模型/定价/定时任务/技能/设置/排障/自动化/自定义文档 | 工具 / 帮助 | `用 openai-docs 查一下 Codex 的 <功能/定价/设置>` | 已装：Codex |
 
 ## 说明
 
@@ -251,3 +252,4 @@
 - 「未装」的 9 个 fork（ppt-master、OpenMontage、awesome-gpt-image-2、huashu-design、archify、drama-skills、guizang-social-card-skill、genoffice、career-ops）是完整仓库/应用，需按各自 README 安装；`agent-reach` 已装在 Claude Code，同时也有 fork。
 - 仓库里的 15 个 Skill 总表与十大合集请看 [Skill总表.md](Skill总表.md)、[AI-Skill精选合集.md](AI-Skill精选合集.md)。
 - 2026-12-21 新增 5 个代码动画风格库（anidoodle、code-animation-prompts、huashu-art-motion、lemo-opuscar、mg-styles-15）：已 fork 到 Kahoochen（公开）并装进 DSH / Claude Code / Codex；安装位置、调用指令和许可证见 [风格库精选.md](风格库精选.md)。
+- 2026-12-21 新增自研 Skill `lauren-tan-agent-ops`（Agent 工程工作法，蒸馏自 Lauren Tan 演讲）：已开源到 `skills/lauren-tan-agent-ops/`，并安装到 DSH / Claude Code / Codex / Cursor；其他模型的用法见该目录 README。
