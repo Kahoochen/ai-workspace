@@ -43,6 +43,18 @@ AI 一次性读太多内容会稀释重点。技能写成独立目录后，只�
 | `motion-skills-library/` | 上述动效资料的 Agent 读取入口 |
 | `shouzhuo-sfx/` | 给固定时间轴的代码动画 / 口播视频搭配同步动作音效：读取动画代码或成片时间轴，用 Click / Type / Select / Whoosh 四个合成引擎生成 WAV 与时间表，可合入成片（收录自 [Shouzhuo03/Shouzhuo-SFX-skill](https://github.com/Shouzhuo03/Shouzhuo-SFX-skill)，MIT） |
 
+## 代码动画风格库（2026-12-21）
+
+5 个「用代码做片」的风格库已 fork 到 Kahoochen（公开），并装进本机 DSH / Claude Code / Codex（`~/.dsh/skills/`，Claude Code / Codex 目录联接）。用途、调用指令、依赖和许可证见 [风格库精选.md](风格库精选.md)。
+
+| 风格库 | 用途 |
+|---|---|
+| `lemo-opuscar` | 99 种影片风格，按风格把主题做成完整短片 |
+| `huashu-art-motion` | 36 种艺术风格 + 9 种解说语法，艺术动画 / 拆解复刻 / 口播讲解片 |
+| `mg-styles-15` | 15 种 MG 动效风格提示词 + 源码 |
+| `anidoodle` | 32 种手绘风代码插画 / 动画 |
+| `code-animation-prompts` | 341 种代码动画风格提示词 + 196 张参考静帧 |
+
 ## 给 AI 的使用指令（shouzhuo-sfx）
 
 把下面这段直接发给支持 Skills 的 AI：
