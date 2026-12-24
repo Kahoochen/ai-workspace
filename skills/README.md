@@ -43,6 +43,7 @@ AI 一次性读太多内容会稀释重点。技能写成独立目录后，只�
 | `motion-skills-library/` | 上述动效资料的 Agent 读取入口 |
 | `shouzhuo-sfx/` | 给固定时间轴的代码动画 / 口播视频搭配同步动作音效：读取动画代码或成片时间轴，用 Click / Type / Select / Whoosh 四个合成引擎生成 WAV 与时间表，可合入成片（收录自 [Shouzhuo03/Shouzhuo-SFX-skill](https://github.com/Shouzhuo03/Shouzhuo-SFX-skill)，MIT） |
 | `lauren-tan-agent-ops/` | 自研 Agent 工作法（蒸馏自 Lauren Tan 演讲）：先复述目标与验收 → 建验证 → 把错误变成硬规则 → 独立裁判 eval → 小规模建立信任后再并行。含 [README](lauren-tan-agent-ops/README.md) 与给其他模型用的 `PORTABLE_PROMPT.md`（MIT） |
+| `xiaoye-kepu-packaging/` | **小野科普视频包装**：面向越南用户的 9:16 竖屏轻资讯科普视频全流程（事实锁洗稿去 AI 味 → 中越语境翻译回译 → MiniMax `TieuDaVN01` 配音 → Remotion 单台虚拟 3D 摄影机包装与防裁边安全区 → Studio 可视化微调导出） |
 
 ## 代码动画风格库（2026-12-21）
 
